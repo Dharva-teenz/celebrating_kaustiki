@@ -12,12 +12,25 @@ let storyIndex = 0;
 let audioCtx = null;
 let soundTimer = null;
 let localNotes = [];
-let localOwnerId = localStorage.getItem('celebrating-kaustiki-local-owner-id');
-if (!localOwnerId) {
-  localOwnerId = crypto.randomUUID();
-  localStorage.setItem('celebrating-kaustiki-local-owner-id', localOwnerId);
-}
-const notesMigrationKey = 'celebrating-kaustiki-notes-migration-v1';
+let sharedNotes = [];
+let realtimeChannel = null;
+const supabaseConfig = window.SUPABASE_CONFIG;
+let supabaseProjectUrl = '';
+try {
+  const url = new URL(supabaseConfig?.url || '');
+  if (url.protocol === 'https:' || url.protocol === 'http:') {
+    url.pathname = url.pathname.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '') || '/';
+    supabaseProjectUrl = url.toString().replace(/\/$/, '');
+  }
+} catch { /* Invalid or missing URL is reported below. */ }
+const supabaseUrlIsValid = Boolean(supabaseProjectUrl);
+const supabaseConfigIsValid = supabaseUrlIsValid && typeof supabaseConfig?.publishableKey === 'string' &&
+  /^sb_publishable_[A-Za-z0-9_-]+$/.test(supabaseConfig.publishableKey);
+if (!supabaseConfigIsValid) console.error('Supabase config.js is missing a valid project URL or publishable key. Use the sb_publishable_ key; never add a secret key.');
+else if (!window.supabase?.createClient) console.error('The Supabase JavaScript client did not load. Check the CDN connection.');
+const supabaseClient = supabaseConfigIsValid && window.supabase?.createClient
+  ? window.supabase.createClient(supabaseProjectUrl, supabaseConfig.publishableKey)
+  : null;
 const modal = $('#modal');
 const body = $('#modal-body');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,6 +39,7 @@ let envelopeOpenTimer = null;
 let envelopeState = 'closed';
 let pendingLetter = null;
 let closingEnvelope = false;
+let activeLetterId = null;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const newId = () => crypto.randomUUID();
 const byId = id => data.photos.find(item => item.id === id);
@@ -46,7 +60,8 @@ function pauseVideos() { body.querySelectorAll('video').forEach(video => video.p
 function open(content) {
   pauseVideos();
   const letterModal = Boolean(activeEnvelope);
-  body.innerHTML = content;
+  if (typeof content === 'string') body.innerHTML = content;
+  else body.replaceChildren(content);
   if (!modal.open) {
     modal.showModal();
     if (letterModal) modal.classList.add('letter-entering');
@@ -94,8 +109,11 @@ function close() {
 $('.close').onclick = close;
 modal.addEventListener('close', () => {
   pauseVideos();
+  const returnEnvelope = activeEnvelope;
   resetActiveEnvelope();
+  activeLetterId = null;
   closingEnvelope = false;
+  if (returnEnvelope?.isConnected) returnEnvelope.focus({preventScroll:true});
 });
 modal.addEventListener('cancel', event => {
   if (!activeEnvelope) return;
@@ -231,35 +249,69 @@ function renderGallery() {
   $('#real-memories').onclick = album;
 }
 function allLetters() {
-  const list = new Map(data.letters.map(letter => [letter.id, {...letter, authorName:letter.name, message:letter.text}]));
+  const list = new Map(data.letters.map(letter => [letter.id, {...letter, authorName:letter.authorName || letter.author_name || letter.name, message:letter.message || letter.text}]));
   localNotes.forEach(note => list.set(note.id, {...note, name:note.authorName, text:note.message, local:true}));
+  sharedNotes.forEach(note => list.set(note.id, {...note, authorName:note.author_name, message:note.message, name:note.author_name, text:note.message, shared:true}));
   return [...list.values()];
+}
+function makeLetterContent(letter, owner) {
+  const container = document.createElement('div');
+  const eyebrow = document.createElement('span');
+  eyebrow.className = 'eyebrow';
+  eyebrow.textContent = 'A LETTER, JUST FOR YOU';
+  const title = document.createElement('h2');
+  title.textContent = letter.title || '';
+  const message = document.createElement('p');
+  message.textContent = letter.message || letter.text || '';
+  const signature = document.createElement('p');
+  signature.className = 'signature';
+  signature.textContent = letter.signature || 'With love, ' + (letter.authorName || letter.name || '') + ' ♡';
+  container.append(eyebrow, title, message, signature);
+  if (owner) {
+    const editButton = document.createElement('button');
+    editButton.className = 'button secondary note-edit';
+    editButton.id = 'edit-shared-note';
+    editButton.type = 'button';
+    editButton.textContent = 'Edit note';
+    container.append(editButton);
+  }
+  return container;
+}
+function bindLetterEdit(letter, owner) {
+  const button = $('#edit-shared-note');
+  if (!owner || !button) return;
+  button.onclick = () => {
+    if (activeEnvelope && modal.open && envelopeState === 'open') {
+      closeLetter();
+      setTimeout(() => noteForm(letter), reduced ? 0 : 720);
+    } else noteForm(letter);
+  };
 }
 function renderLetters() {
   const letters = allLetters();
-  $('#letters-grid').innerHTML = letters.map((letter, index) =>
-    '<button class="envelope" data-letter="' + index + '" aria-label="Read note from ' + esc(letter.authorName || letter.name) + '"><span class="seal">' + (letter.id === 'dharani' ? '♡' : '♡') + '</span><span class="name">Open a note<small>FROM ' + esc(letter.authorName || letter.name) + '</small></span><span class="envelope-flap" aria-hidden="true"></span><span class="letter-card" aria-hidden="true"></span></button>'
-  ).join('') + '<button class="envelope" id="new-letter" aria-label="Write your own note"><span class="seal">+</span><span class="name">Leave a note<small>YOUR WORDS, YOUR MEMORIES</small></span></button>' +
-    '<button class="envelope" id="album-letter" aria-label="Open the photo album"><span class="seal">♡</span><span class="name">Our memories<small>OPEN THE PHOTO ALBUM</small></span></button>';
-  $$('[data-letter]').forEach(button => button.onclick = () => {
+  const grid = $('#letters-grid');
+  grid.replaceChildren();
+  letters.forEach((letter, index) => {
+    const button = document.createElement('button'); button.className = 'envelope'; button.dataset.letter = String(index);
+    button.setAttribute('aria-label', 'Read note from ' + (letter.authorName || letter.name || 'team member'));
+    const seal = document.createElement('span'); seal.className = 'seal'; seal.textContent = '♡';
+    const name = document.createElement('span'); name.className = 'name'; name.append(document.createTextNode('Open a note'));
+    const from = document.createElement('small'); from.textContent = 'FROM ' + (letter.authorName || letter.name || 'A team member'); name.append(from);
+    const flap = document.createElement('span'); flap.className = 'envelope-flap'; flap.setAttribute('aria-hidden','true');
+    const card = document.createElement('span'); card.className = 'letter-card'; card.setAttribute('aria-hidden','true');
+    button.append(seal,name,flap,card);
+    button.onclick = () => {
     if (envelopeState !== 'closed') return;
-    const letter = letters[Number(button.dataset.letter)];
-    const owner = letter.localOwnerId === localOwnerId;
+    const owner = Boolean(letter.shared && supabaseClient);
     const showLetter = () => {
-      open('<span class="eyebrow">A LETTER, JUST FOR YOU</span><h2>' + esc(letter.title) + '</h2><p>' + esc(letter.message || letter.text) + '</p><p class="signature">With love, ' + esc(letter.authorName || letter.name) + ' ♡</p>' +
-        (owner ? '<button class="button secondary note-edit" id="edit-my-note">Edit my note</button>' : ''));
+      activeLetterId = letter.id;
+      open(makeLetterContent(letter, owner));
       envelopeState = 'open';
       activeEnvelope.classList.remove('opening');
       activeEnvelope.classList.add('is-open');
       const title = $('#modal-body h2');
       if (title) { title.tabIndex = -1; title.focus({preventScroll:true}); }
-      if (owner) $('#edit-my-note').onclick = () => {
-        const returnEnvelope = activeEnvelope;
-        modal.close();
-        resetActiveEnvelope();
-        noteForm(letter);
-        $('#note-cancel').onclick = () => { close(); if (returnEnvelope?.isConnected) returnEnvelope.focus(); };
-      };
+      bindLetterEdit(letter, owner);
     };
     activeEnvelope = button;
     pendingLetter = showLetter;
@@ -272,9 +324,19 @@ function renderLetters() {
         if (activeEnvelope === button && envelopeState === 'opening' && !closingEnvelope) showLetter();
       }, 500);
     }
+    };
+    grid.append(button);
   });
-  $('#new-letter').onclick = () => noteForm();
-  $('#album-letter').onclick = album;
+  const newEnvelope = document.createElement('button'); newEnvelope.className = 'envelope'; newEnvelope.id = 'new-letter'; newEnvelope.setAttribute('aria-label','Write your own note');
+  const newSeal = document.createElement('span'); newSeal.className = 'seal'; newSeal.textContent = '+';
+  const newName = document.createElement('span'); newName.className = 'name'; newName.append(document.createTextNode('Leave a note'));
+  const newSmall = document.createElement('small'); newSmall.textContent = 'YOUR WORDS, YOUR MEMORIES'; newName.append(newSmall); newEnvelope.append(newSeal,newName);
+  newEnvelope.onclick = () => noteForm(); grid.append(newEnvelope);
+  const albumEnvelope = document.createElement('button'); albumEnvelope.className = 'envelope'; albumEnvelope.id = 'album-letter'; albumEnvelope.setAttribute('aria-label','Open the photo album');
+  const albumSeal = document.createElement('span'); albumSeal.className = 'seal'; albumSeal.textContent = '♡';
+  const albumName = document.createElement('span'); albumName.className = 'name'; albumName.append(document.createTextNode('Our memories'));
+  const albumSmall = document.createElement('small'); albumSmall.textContent = 'OPEN THE PHOTO ALBUM'; albumName.append(albumSmall); albumEnvelope.append(albumSeal,albumName);
+  albumEnvelope.onclick = album; grid.append(albumEnvelope);
 }
 function render() { renderHero(); renderGallery(); renderLetters(); }
 
@@ -328,10 +390,6 @@ try {
       const noteRead = noteStore.get('local-notes');
       noteRead.onsuccess = () => {
         localNotes = Array.isArray(noteRead.result) ? noteRead.result : [];
-        if (!localStorage.getItem(notesMigrationKey)) {
-          localNotes = localNotes.map(note => ({...note, localOwnerId:note.localOwnerId || null}));
-          localStorage.setItem(notesMigrationKey, '1');
-        }
         renderLetters();
       };
       render();
@@ -394,49 +452,144 @@ function editor() {
   $('#export-editor').onclick = downloadBook;
 }
 
-async function storeLocalNotes() {
-  return new Promise((resolve,reject) => {
-    if (!db) return reject(Error('Browser storage is not ready.'));
-    const tx=db.transaction('memories','readwrite');
-    tx.objectStore('memories').put(localNotes,'local-notes');
-    tx.oncomplete=resolve;
-    tx.onerror=()=>reject(tx.error || Error('Could not save this note.'));
-  });
+function setNotesStatus(message, state='') {
+  const status = $('#notes-status');
+  if (!status) return;
+  status.textContent = message;
+  status.dataset.state = state;
+}
+function sortSharedNotes() {
+  sharedNotes.sort((a,b) => Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0));
 }
 function noteForm(note=null) {
-  const editing=Boolean(note);
-  if (editing && note.localOwnerId !== localOwnerId) return;
-  open('<div class="editor note-form"><span class="eyebrow">' + (editing?'EDIT MY NOTE':'LEAVE A NOTE') + '</span><h2>' + (editing?'Your words, updated.':'A note for Kaustiki.') + '</h2><form id="local-note-form"><label for="note-name">Your name</label><input id="note-name" maxlength="50" required value="' + esc(editing?note.authorName:'') + '"><label for="note-title">Title</label><input id="note-title" maxlength="90" required value="' + esc(editing?note.title:'') + '"><label for="note-message">Message</label><textarea id="note-message" maxlength="5000" required>' + esc(editing?note.message:'') + '</textarea><p id="note-status" role="status"></p><div class="note-actions"><button class="button primary" type="submit">' + (editing?'Save changes':'Save note') + '</button><button class="button secondary" type="button" id="note-cancel">Cancel</button></div></form></div>');
-  $('#note-cancel').onclick=close;
-  $('#local-note-form').onsubmit=async event=>{
-    event.preventDefault();
-    const authorName=$('#note-name').value.trim(),title=$('#note-title').value.trim(),message=$('#note-message').value.trim();
-    if(!authorName||!title||!message)return;
-    const button=$('#local-note-form button[type="submit"]');
-    button.disabled=true;$('#note-status').textContent='Saving?';
-    try {
-      if(editing) {
-        const index=localNotes.findIndex(item=>item.id===note.id && item.localOwnerId===localOwnerId);
-        if(index<0)throw Error('This browser does not own that note.');
-        localNotes[index]={...localNotes[index],authorName,title,message,updatedAt:new Date().toISOString()};
-      } else {
-        localNotes.push({id:crypto.randomUUID(),authorName,title,message,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),localOwnerId});
-      }
-      await storeLocalNotes();
-      renderLetters();
-      toast(editing?'Changes saved in this browser ?':'Your note is saved in this browser ?');
-      close();
-      if(editing) {
-        const saved=localNotes.find(item=>item.id===note.id);
-        open('<span class="eyebrow">A LETTER, JUST FOR YOU</span><h2>'+esc(saved.title)+'</h2><p>'+esc(saved.message)+'</p><p class="signature">With love, '+esc(saved.authorName)+' ?</p><button class="button secondary note-edit" id="edit-my-note">Edit my note</button>');
-        $('#edit-my-note').onclick=()=>noteForm(saved);
-      }
-    } catch(error) {
-      $('#note-status').textContent=error.message || 'Could not save. Your text is still here; please retry.';
-      button.disabled=false;
+  if (note && !note.shared) return;
+  if (!supabaseClient) {
+    const panel = document.createElement('div');
+    panel.className = 'editor note-form';
+    const title = document.createElement('h2'); title.textContent = 'Notes are not connected yet.';
+    const message = document.createElement('p'); message.textContent = 'Add your Supabase project URL and publishable key to config.js to enable shared notes.';
+    const cancel = document.createElement('button'); cancel.className = 'button secondary'; cancel.textContent = 'Close'; cancel.onclick = close;
+    panel.append(title, message, cancel); open(panel); return;
+  }
+  renderNoteEditor(note);
+}
+function notePanel(heading, titleText) {
+  const panel = document.createElement('div'); panel.className = 'editor note-form';
+  const eyebrow = document.createElement('span'); eyebrow.className = 'eyebrow'; eyebrow.textContent = heading;
+  const title = document.createElement('h2'); title.textContent = titleText;
+  panel.append(eyebrow, title); return panel;
+}
+function noteField(parent, id, labelText, value='', multiline=false, maxLength=3000) {
+  const label = document.createElement('label'); label.htmlFor = id; label.textContent = labelText;
+  const field = document.createElement(multiline ? 'textarea' : 'input');
+  field.id = id; field.required = true; field.maxLength = maxLength;
+  if (multiline) field.rows = 6; else field.type = 'text';
+  field.value = value || ''; parent.append(label, field); return field;
+}
+function renderNoteEditor(note=null) {
+  const editing = Boolean(note);
+  if (editing && !note.shared) return;
+  const panel = notePanel(editing ? 'EDIT NOTE' : 'LEAVE A NOTE', editing ? 'Update this shared note.' : 'A note for Kaustiki.');
+  const form = document.createElement('form'); form.id = 'shared-note-form';
+  const author = noteField(form, 'note-name', 'Your name', editing ? note.author_name : '', false, 80);
+  const title = noteField(form, 'note-title', 'Title', editing ? note.title : '', false, 120);
+  const message = noteField(form, 'note-message', 'Message', editing ? note.message : '', true, 3000);
+  const status = document.createElement('p'); status.id = 'note-status'; status.setAttribute('role','status');
+  const actions = document.createElement('div'); actions.className = 'note-actions';
+  const submit = document.createElement('button'); submit.className = 'button primary'; submit.type = 'submit'; submit.textContent = editing ? 'Save changes' : 'Save note';
+  const cancel = document.createElement('button'); cancel.className = 'button secondary'; cancel.type = 'button'; cancel.textContent = 'Cancel'; cancel.onclick = close;
+  actions.append(submit, cancel); form.append(status, actions); panel.append(form); open(panel); author.focus({preventScroll:true});
+  let busy = false;
+  form.onsubmit = async event => {
+    event.preventDefault(); if (busy) return;
+    const authorName = author.value.trim(), noteTitle = title.value.trim(), noteMessage = message.value.trim();
+    if (!authorName || !noteTitle || !noteMessage) return;
+    if (authorName.length > 80 || noteTitle.length > 120 || noteMessage.length > 3000) {
+      status.textContent = 'Name must be 80 characters or fewer, title 120 or fewer, and message 3000 or fewer.';
+      status.classList.add('error'); return;
     }
+    busy = true; submit.disabled = true; status.classList.remove('error'); status.textContent = 'Saving…';
+    try {
+      let saved;
+      if (editing) {
+        const result = await supabaseClient.from('farewell_notes').update({author_name:authorName,title:noteTitle,message:noteMessage})
+          .eq('id', note.id).select('id,author_id,author_name,title,message,created_at,updated_at').maybeSingle();
+        if (result.error) throw result.error;
+        if (!result.data) throw Error('This note could not be updated by the current account.');
+        saved = result.data;
+        sharedNotes = sharedNotes.map(item => item.id === saved.id ? saved : item);
+      } else {
+        const result = await supabaseClient.from('farewell_notes').insert({author_name:authorName,title:noteTitle,message:noteMessage})
+          .select('id,author_id,author_name,title,message,created_at,updated_at').single();
+        if (result.error) throw result.error;
+        saved = result.data;
+        if (!sharedNotes.some(item => item.id === saved.id)) sharedNotes.push(saved);
+      }
+      sortSharedNotes();
+      renderLetters(); setNotesStatus('Community notes are up to date.', 'success');
+      status.textContent = editing ? 'Changes saved.' : 'Your note has been shared.';
+      form.reset();
+      toast(editing ? 'Changes saved ♡' : 'Your note is shared ♡');
+      activeLetterId = null;
+      close();
+    } catch (error) {
+      status.textContent = error.message || 'Could not save. Your text is still here; please retry.';
+      status.classList.add('error'); submit.disabled = false;
+    } finally { busy = false; }
   };
 }
+async function loadSharedNotes() {
+  if (!supabaseClient) { setNotesStatus('Shared notes are not configured yet.', 'error'); return; }
+  setNotesStatus('Loading shared notes…', 'loading');
+  let initialLoadComplete = false;
+  const pendingEvents = new Map();
+  const applyRealtime = (eventType, note) => {
+    if (!note?.id) return;
+    if (eventType === 'INSERT' && !sharedNotes.some(item=>item.id===note.id)) sharedNotes.push(note);
+    if (eventType === 'UPDATE') {
+      if (sharedNotes.some(item=>item.id===note.id)) sharedNotes = sharedNotes.map(item=>item.id===note.id ? note : item);
+      else sharedNotes.push(note);
+    }
+    sortSharedNotes();
+    if (!initialLoadComplete) pendingEvents.set(note.id,{eventType,note});
+    renderLetters();
+    if (activeLetterId === note.id && modal.open && envelopeState === 'open') {
+      const liveLetter = allLetters().find(item => item.id === note.id);
+      if (liveLetter) {
+        body.replaceChildren(makeLetterContent(liveLetter, true));
+        bindLetterEdit(liveLetter, true);
+      }
+    }
+    setNotesStatus('Community notes are up to date.', 'success');
+  };
+  realtimeChannel = supabaseClient.channel('farewell-notes-live')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'farewell_notes'},payload=>{
+      applyRealtime('INSERT',payload.new);
+    })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'farewell_notes'},payload=>{
+      applyRealtime('UPDATE',payload.new);
+    }).subscribe(status=>{
+      if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') setNotesStatus('Live note updates are unavailable. Refresh to check for changes.', 'error');
+    });
+  const {data, error} = await supabaseClient.from('farewell_notes')
+    .select('id,author_id,author_name,title,message,created_at,updated_at').order('created_at',{ascending:true});
+  if (error) { setNotesStatus('Could not load shared notes. ' + error.message, 'error'); return; }
+  sharedNotes = data || [];
+  for (const {eventType,note} of pendingEvents.values()) {
+    if (eventType === 'INSERT' && !sharedNotes.some(item=>item.id===note.id)) sharedNotes.push(note);
+    else if (eventType === 'UPDATE') {
+      if (sharedNotes.some(item=>item.id===note.id)) sharedNotes = sharedNotes.map(item=>item.id===note.id ? note : item);
+      else sharedNotes.push(note);
+    }
+  }
+  sortSharedNotes();
+  initialLoadComplete = true;
+  renderLetters();
+  setNotesStatus(sharedNotes.length ? 'Community notes are up to date.' : 'No shared notes yet. Be the first to leave one.', sharedNotes.length ? 'success' : 'empty');
+}
+addEventListener('pagehide', () => {
+  if (supabaseClient && realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+});
 async function addMedia() {
   const files = [...$('#media').files], caption = $('#caption').value.trim();
   if (!files.length) return toast('Choose a photo or clip first');
@@ -529,7 +682,7 @@ async function downloadBook() {
   try {
     const clone = document.documentElement.cloneNode(true);
     clone.querySelector('dialog').removeAttribute('open');
-    clone.querySelector('#modal-body').innerHTML = '';
+    clone.querySelector('#modal-body').replaceChildren();
     clone.querySelector('#toast').textContent = '';
     clone.querySelector('#toast').className = '';
     clone.querySelectorAll('.reveal').forEach(item => item.classList.add('visible'));
@@ -557,6 +710,7 @@ async function downloadBook() {
     script.id = 'app-inline';
     script.textContent = sourceScript;
     (clone.querySelector('script[src="app.js"]') || clone.querySelector('#app-inline')).replaceWith(script);
+    clone.querySelectorAll('[data-shared-notes-client],[data-shared-notes-config]').forEach(element => element.remove());
     const url = URL.createObjectURL(new Blob(['<!doctype html>\n' + clone.outerHTML], {type:'text/html'}));
     const anchor = document.createElement('a');
     anchor.href = url; anchor.download = 'Celebrating-Kaustiki.html'; anchor.click();
@@ -616,6 +770,7 @@ if (!reduced) {
 }
 
 render();
+loadSharedNotes().catch(error => setNotesStatus('Could not load shared notes. ' + (error.message || 'Please try again.'), 'error'));
 
 document.documentElement.classList.add('js');
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {

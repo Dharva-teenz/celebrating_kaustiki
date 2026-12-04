@@ -20,12 +20,33 @@ The Chennai start date is 15 March 2026. The photos are not individually dated b
 
 ## Personal memories
 
-Personalise lets visitors add up to 10 photos or clips locally in IndexedDB. Existing saved additions and older browser letters are retained; older letters are read-only. New notes are stored in the same browser. The downloadable HTML book embeds the photos, artwork, CSS, JavaScript and currently loaded letters. Uploaded media stays in that browser and its downloaded copy; it does not update a hosted site.
+Personalise lets visitors add up to 10 photos or clips locally in IndexedDB. Existing saved additions and older browser letters are retained; legacy browser notes remain readable and read-only. New notes use the shared Supabase feature below. The downloadable HTML book embeds the photos, artwork, CSS, JavaScript and currently loaded letters. Uploaded media stays in that browser and its downloaded copy; it does not update a hosted site.
 
 Google Fonts are optional; local fallback fonts are available.
 
-## Notes and local editing
+## Shared notes with Supabase
 
-Notes created on this site are stored in the browser's existing IndexedDB database. A random browser profile ID is kept in localStorage under celebrating-kaustiki-local-owner-id; it is used only to show the edit control in that same browser profile. This is local ownership, not secure account authentication, and notes do not sync to other browsers or devices. Legacy letters without an owner ID remain readable and read-only.
+Visitors can read, create, and edit any note in the shared `farewell_notes` table without signing in. There is no delete action. This intentionally allows anyone who can reach the website to edit any shared note. Dharani's built-in letter and older IndexedDB notes remain readable and read-only; local notes are not uploaded automatically.
 
-The downloadable memory book contains a snapshot of all notes currently loaded in the browser, including the latest saved edits. Changes made inside that downloaded file do not sync back to the original website.
+### 1. Configure Supabase
+
+1. In Supabase, open **SQL Editor → New query** and run [`supabase/anonymous-shared-notes.sql`](supabase/anonymous-shared-notes.sql). It creates or migrates `farewell_notes`, makes `author_id` nullable, configures public read/insert/update RLS, and adds the table to Realtime. The migration is safe to rerun.
+2. Open **Project Settings → API Keys** and copy the **Project URL** and the **publishable key**. Do not use a secret or `service_role` key.
+3. Paste those values into `config.js`:
+
+   ```js
+   window.SUPABASE_CONFIG = {
+     url: "https://YOUR_PROJECT.supabase.co",
+     publishableKey: "sb_publishable_..."
+   };
+   ```
+
+The publishable key is designed to be visible in a static frontend. Row Level Security is configured for this explicitly anonymous note feature.
+
+### 2. Deploy on Vercel
+
+Commit and push `config.js` with the project URL and publishable key to GitHub. In Vercel, use the repository's project root as the **Root Directory**, **Framework Preset: Other**, no build command, and the project root (`.`) as the output directory. Then redeploy the project. No backend or Vercel environment variables are needed for this static setup.
+
+### 3. Legacy notes and export
+
+Existing local browser notes remain readable in that browser but are not copied to Supabase. The downloadable memory book includes the notes loaded when it is exported; edits in that downloaded file do not sync back to the hosted site.
