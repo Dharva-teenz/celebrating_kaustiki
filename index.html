@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#54204d">
+    <meta name="description"
+        content="A little scrapbook of memories, friendship and new beginnings. Celebrating Kaustiki, with love from Tiny Magiq.">
+    <title>Celebrating Kaustiki · Tiny Magiq</title>
+    <link rel="icon" href="assets/logo.webp">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reference.css">
+</head>
+
+<body>
+    <div class="progress" id="progress"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <header><a class="brand" href="#home" aria-label="Tiny Magiq home"><img src="assets/logo.webp"
+                alt="Tiny Magiq"><span>A LITTLE SURPRISE<br><small>FROM YOUR PEOPLE</small></span></a>
+        <nav aria-label="Main navigation"><a href="#memories">Memories</a><a href="#letters">Your people</a><a
+                href="#next">Next chapter</a></nav><button class="text-button" id="edit">Personalise ✎</button>
+    </header>
+    <main>
+        <section class="hero wrap" id="home">
+            <div class="hero-copy">
+                <h1><span class="title-line">Celebrating</span><span class="title-line">Kaustiki</span></h1>
+                <p class="hero-sub">The memories we made.<br>The difference you made.</p>
+                <p class="pill">Made with love, by your team ♡</p>
+                <div class="actions"><a class="button primary" href="#memories">Open your memories</a><button
+                        class="button secondary" id="story">▷ Play our story</button></div>
+                <div class="city-art art" aria-hidden="true"></div>
+            </div>
+            <div class="collage" aria-label="Four scrapbook photos"><span class="spark s1"
+                    aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><button
+                    class="polaroid card-work" data-media-id="work"><span class="tape purple"></span><span
+                        class="photo-slot"></span><span class="handwritten"></span></button><button
+                    class="polaroid card-coast" data-media-id="chennai"><span class="photo-slot"></span><span
+                        class="handwritten"></span></button><button class="polaroid card-team"
+                    data-media-id="team"><span class="photo-slot"></span><span
+                        class="handwritten"></span></button><button class="polaroid card-future"
+                    data-media-id="portrait"><span class="tape purple"></span><span class="photo-slot"></span><span
+                        class="handwritten"></span></button></div>
+        </section>
+        <section class="wrap journey reveal" id="memories">
+            <div class="section-top"><span class="date-sticker">15 MAR 2026</span>
+                <div>
+                    <h2>Where it all began — <span>Chennai</span></h2>
+                    <p class="section-sub">Our journey started here. Team days, shared meals, and little moments kept
+                        adding up.</p>
+                </div>
+            </div>
+            <div id="gallery" class="gallery"></div>
+        </section>
+        <section class="letter-section" id="letters">
+            <div class="wrap reveal">
+                <h2>A little note from each of us</h2>
+                <p class="section-sub">A few words, a lot of gratitude, and many good wishes for your next chapter.</p>
+                <div id="letters-grid" class="letters-grid"></div>
+            </div>
+        </section>
+        <section class="wrap next reveal" id="next">
+            <div class="farewell-photo-wrap" id="farewell-slideshow" aria-label="Kaustiki and team photo slideshow">
+                <span class="tape purple"></span><button class="slideshow-photo" id="slideshow-open" type="button"
+                    aria-label="Open current photo in viewer"><span id="slideshow-slides"
+                        class="slideshow-slides"></span></button>
+                <div class="slideshow-controls"><button type="button" id="slideshow-prev"
+                        aria-label="Previous photo">?</button><span id="slideshow-dots" class="slideshow-dots"
+                        aria-label="Slide indicators"></span><button type="button" id="slideshow-next"
+                        aria-label="Next photo">?</button><button type="button" id="slideshow-toggle"
+                        aria-label="Pause slideshow">??</button></div>
+            </div>
+            <div class="next-copy"><span class="pill">Tiny Magiq → C-DAC</span>
+                <h2>Your next<br>chapter<br>looks bright</h2><button class="button primary" id="celebrate">A little
+                    goodbye surprise ✨</button>
+            </div>
+        </section>
+        <section class="final">
+            <h2>Always part of our story, Kaustiki.</h2><span class="heart">— ♡ —</span><button class="text-button"
+                id="download">Keep this memory book ↓</button>
+        </section>
+    </main>
+    <footer><img src="assets/logo.webp" alt="Tiny Magiq"><span>A little scrapbook. A lasting friendship.</span><button
+            class="text-button" id="sound">♫ Sound off</button></footer>
+    <dialog id="modal"><button class="close" aria-label="Close dialog">×</button>
+        <div id="modal-body"></div>
+    </dialog>
+    <div id="toast" role="status"></div><canvas id="confetti" aria-hidden="true"></canvas>
+    <script id="memory-data"
+        type="application/json">{"photos":[{"id":"work","src":"assets/WhatsApp Image 2026-12-03 at 9.35.01 PM.jpeg","caption":"Work, ideas & lots of laughs","alt":"Colleagues working around a conference table with laptops","type":"image","placement":"hero-work","fit":"contain"},{"id":"chennai","src":"assets/WhatsApp Image 2026-12-03 at 9.35.00 PM (1).jpeg","caption":"Around the table","alt":"Colleagues gathered around a meeting table as someone speaks","type":"image","placement":"hero-chennai","fit":"contain"},{"id":"team","src":"assets/team1.jpg","caption":"Team moments","alt":"Tiny Magiq team standing together outdoors","type":"image","placement":"hero-team","fit":"contain"},{"id":"portrait","src":"assets/kaustiki.jpg","caption":"A new chapter ahead","alt":"Portrait of Kaustiki","type":"image","placement":"hero-future","focal":"50% 38%"},{"id":"farewell-team","src":"assets/team-indoor.jpg","caption":"Together at Tiny Magiq","alt":"Tiny Magiq colleagues together indoors","type":"image","placement":"farewell","fit":"contain"},{"id":"outdoor-selfie","src":"assets/WhatsApp Image 2026-12-03 at 6.18.37 PM.jpeg","caption":"All together outside","alt":"A colleague taking an outdoor group selfie with the team","type":"image","placement":"gallery","fit":"contain"},{"id":"presentation","src":"assets/WhatsApp Image 2026-12-03 at 9.34.59 PM.jpeg","caption":"Sharing ideas","alt":"A colleague presenting at a screen during a meeting","type":"image","placement":"gallery","fit":"contain","shape":"portrait"},{"id":"discussion","src":"assets/WhatsApp Image 2026-12-03 at 9.35.00 PM.jpeg","caption":"In the middle of a conversation","alt":"Colleagues seated around a meeting table in discussion","type":"image","placement":"gallery","fit":"contain"},{"id":"screen","src":"assets/WhatsApp Image 2026-12-03 at 9.35.01 PM (1).jpeg","caption":"A screen and a shared idea","alt":"Colleagues watching a presentation on a screen","type":"image","placement":"gallery","fit":"contain"},{"id":"shared-meal","src":"assets/food.jpeg","caption":"Good food, shared memories","alt":"Plates of food at a shared meal","type":"image","placement":"gallery","fit":"contain","shape":"portrait"},{"id":"foosball","src":"assets/WhatsApp Image 2026-12-03 at 9.35.01 PM (2).jpeg","caption":"A little play between plans","alt":"Foosball table in the gathering space","type":"image","placement":"gallery","shape":"landscape"},{"id":"laptop","src":"assets/WhatsApp Image 2026-12-03 at 9.35.02 PM (1).jpeg","caption":"The work behind the moments","alt":"Laptop and notebook on a meeting table","type":"image","placement":"gallery"},{"id":"gathering-space","src":"assets/WhatsApp Image 2026-12-03 at 9.35.02 PM.jpeg","caption":"Room for one more memory","alt":"An indoor dining and gathering space","type":"image","placement":"gallery","fit":"contain","shape":"portrait"}],"letters":[{"id":"dharani","name":"Dharani","title":"From colleague to friend","text":"Kaustiki, we first met in Chennai, but we became good friends when we started working together on the Tiny Magiq project.\n\nWhenever I had a question, you always explained things patiently, no matter how many times I asked. I really like how you freely share what you know and are always ready to help.\n\nYou are a good friend to me. I?m really happy that you?re joining C-DAC to work in AI and ML, which you?re so interested in. All the best, Kaustiki! We?ll definitely stay in touch. Thank you for everything!"}]}</script><script src="app.js"></script>
+</body>
+
+</html>

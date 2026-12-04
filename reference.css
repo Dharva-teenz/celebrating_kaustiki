@@ -1,0 +1,275 @@
+/* Reference-led watercolor scrapbook. Illustration artwork stays decorative around the real photos. */
+:root{--ink:#480d3c;--purple:#69066d;--paper:#fff0dd;--muted:#58354b}body{background:#f4e8e6;color:var(--ink);padding:12px 0;font-family:Georgia,'Times New Roman',serif}main,header,footer{max-width:1180px;margin:auto;background-color:var(--paper)}main{position:relative;overflow:hidden;box-shadow:0 14px 30px #67355320;background-image:radial-gradient(ellipse at 70% 20%,#fff9eaae,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h150v150H0z' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}.wrap{width:100%}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-1.8px}h1{font-size:clamp(65px,7.5vw,94px);line-height:.98;letter-spacing:-4px}h2{font-size:42px;line-height:1.08}header{padding:12px 40px;height:76px;border:0;box-shadow:0 -3px 20px #67355310}header .brand{font-family:Georgia,serif;font-size:12px;letter-spacing:2px;gap:12px}header .brand img{width:43px;height:47px}header .brand small{display:none}header .brand span{font-size:0}header .brand span:after{content:'TINY MAGIQ • A LITTLE SURPRISE';font-size:12px}header nav{font-weight:bold;font-size:15px;gap:28px}header .text-button{font-size:12px}main:before{content:'';position:absolute;left:0;top:0;width:330px;height:100px;background:linear-gradient(125deg,#b99bc8,#d9bddc);clip-path:polygon(0 0,100% 0,96% 14%,83% 22%,75% 37%,61% 33%,53% 47%,40% 48%,28% 65%,16% 72%,0 100%);opacity:.7;z-index:1}.hero{padding:60px 46px 0;min-height:650px;gap:10px;grid-template-columns:48% 52%;align-items:start;position:relative}.hero:after,.journey:before,.letter-section:before,.final:before{content:'';position:absolute;width:130px;height:340px;left:-45px;bottom:0;background:url('assets/botanical.svg') bottom/contain no-repeat;pointer-events:none;z-index:4}.hero-copy{padding-top:12px;position:relative;z-index:2}.hero-sub{font-size:30px;line-height:1.1;font-family:Georgia,serif;color:#481236;margin:18px 0 20px}.pill{background:#eac9eb;font-family:Georgia,serif;font-size:16px;padding:4px 22px;line-height:1.3;color:#481236}.actions{gap:14px;margin-top:40px;flex-wrap:nowrap}.button{font-family:Georgia,serif;font-size:15px;padding:11px 20px;font-weight:500;white-space:nowrap}.secondary{border:1.5px solid #491a43}.collage{height:510px;z-index:2}.polaroid{border:0;padding:11px 11px 7px;background:#fffbf0;box-shadow:3px 10px 14px #77524035}.polaroid .handwritten{color:#3d2336;font-size:23px;line-height:1.05;margin-top:10px}.art{display:block;background-image:url('assets/scrapbook-art.png');background-size:200% 300%;background-repeat:no-repeat}.work{background-position:0 0}.coast{background-position:100% 0}.team-art{background-position:0 50%}.future-art{background-position:100% 50%}.city-art{background-position:0 100%}.farewell-art{background-position:100% 100%}.art-modal{width:min(100%,490px);aspect-ratio:1;margin:auto}.collage .art{height:100%;width:100%;aspect-ratio:1}.card-work,.card-coast,.card-team,.card-future{position:absolute}.card-work{width:57%;left:0;top:-10px;transform:rotate(-10deg);z-index:3;animation:floatA 8s ease-in-out infinite}.card-work .art{height:215px}.card-coast{width:35%;right:-10px;top:17px;transform:rotate(9deg);z-index:2}.card-coast .art{height:175px}.card-team{width:51%;left:-18px;top:275px;transform:rotate(6deg);z-index:4}.card-team .art{height:195px}.card-future{width:47%;right:-13px;top:270px;transform:rotate(9deg);z-index:4;animation:floatB 9s ease-in-out infinite}.card-future .art{height:205px}.tape{width:80px;height:27px}.card-work .tape{transform:rotate(-40deg);left:7%;top:-7px}.card-future .tape{left:55%;transform:rotate(20deg)}.s1{right:-20px;top:-45px}.s2{right:5px;bottom:-20px}.hero-copy>.city-art{height:150px;width:100%;margin-top:8px;background-size:200% 300%;mask-image:linear-gradient(transparent,black 22%,black 70%,transparent);opacity:.67;pointer-events:none}.hero-copy>.city-art:after{content:'';display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--paper),transparent 20%,transparent 80%,var(--paper))}.journey{padding:10px 45px 48px;position:relative}.journey:after{content:'';position:absolute;left:82px;top:0;height:340px;width:2px;background:#c794cf;z-index:0}.journey .section-top{justify-content:flex-start;align-items:flex-start;gap:25px;position:relative;z-index:1;margin-bottom:40px}.date-sticker{width:auto;height:auto;white-space:nowrap;border-radius:30px;padding:5px 20px;margin-top:6px;transform:none;font:bold 19px Georgia;background:#f6d4b4;position:relative}.date-sticker:before{content:'';position:absolute;left:-23px;top:10px;width:17px;height:17px;background:#eabb69;border-radius:50%;border:2px solid #b98b3a}.section-sub{font:italic 23px/1.3 Georgia,serif;margin-top:8px;color:#4e1b42}.journey h2{font-size:36px;letter-spacing:-1px}.journey h2 span{position:relative}.journey h2 span:after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:5px;border-top:3px solid #cda7cf;border-radius:50%;transform:rotate(-3deg)}.gallery{grid-template-columns:repeat(4,1fr);gap:9px;position:relative;z-index:2;padding-left:13px;align-items:start}.gallery .art{height:auto;aspect-ratio:1.2}.gallery .polaroid{transform:rotate(-6deg);padding:9px 9px 8px}.gallery .polaroid:nth-child(2){transform:rotate(3deg)}.gallery .polaroid:nth-child(3){transform:rotate(-1deg);margin-top:18px}.gallery .polaroid:nth-child(4){transform:rotate(7deg)}.gallery .handwritten{font-size:23px;white-space:nowrap}.real-memories{grid-column:1/-1;justify-self:center;font:13px 'DM Sans',sans-serif;margin-top:15px}.letter-section{position:relative;background:transparent;padding:35px 40px 65px;clip-path:none}.letter-section h2{font-size:46px;position:relative}.letter-section h2:before,.letter-section h2:after{content:'☀';font-size:30px;color:#c5943d;margin:0 20px}.letter-section .section-sub{font-size:21px}.letter-section:before{height:230px;width:90px;left:12px;bottom:15px}.letter-section:after{content:'';position:absolute;right:8px;bottom:0;height:220px;width:100px;background:url('assets/botanical.svg') center/contain no-repeat;transform:scaleX(-1)}.letters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:38px 0 0;padding:0 20px}.envelope{width:100%;height:190px;border-radius:1px;background:linear-gradient(120deg,#d3b4da,#efd9f0 48%,#c9a3d0);border:1px solid #b397bf;box-shadow:1px 5px 7px #5a325344;transform:rotate(-1deg);overflow:visible}.envelope:nth-child(even){background:linear-gradient(120deg,#efc19a,#ffe6c5 48%,#edbb87);transform:rotate(1deg);border-color:#d3ac81}.envelope:before{clip-path:polygon(0 0,100% 0,50% 56%);background:linear-gradient(145deg,#efddf1,#c9a5d2);filter:drop-shadow(0 3px 2px #47234066)}.envelope:nth-child(even):before{background:linear-gradient(145deg,#ffe4c4,#edbd8d)}.envelope:after{background:linear-gradient(32deg,#bc98c424,transparent 49%,#fff6);border-color:#aa87b357}.envelope .seal{top:65px;width:48px;height:48px;font-size:25px;background:radial-gradient(circle at 30% 25%,#f5ce7c,#b47a21);box-shadow:0 2px 4px #6f4428;z-index:3}.envelope .name{font-family:Georgia;font-size:17px;bottom:15px;background:#fff2ddde;left:22%;right:22%;border-radius:3px;padding:3px 0}.envelope small{font-size:8px;letter-spacing:.5px}.envelope .name:after{content:'';position:absolute;left:-75px;bottom:-13px;width:70px;height:130px;background:url('assets/botanical.svg') bottom/contain no-repeat;pointer-events:none}.next{padding:0;min-height:410px;gap:0;grid-template-columns:57% 43%;position:relative;background:linear-gradient(#fff4e3,#f3e5cc)}.next:before{content:'';position:absolute;top:-10px;left:0;right:0;height:25px;background:var(--paper);clip-path:polygon(0 0,100% 0,100% 65%,95% 45%,90% 75%,85% 55%,80% 90%,75% 50%,70% 80%,65% 40%,60% 65%,55% 45%,50% 85%,45% 50%,40% 70%,35% 40%,30% 80%,25% 45%,20% 70%,15% 40%,10% 60%,5% 40%,0 60%);z-index:3}.farewell-art{height:440px;mask-image:linear-gradient(90deg,black 85%,transparent);background-size:200% 300%}.next-copy{padding:30px 40px 25px 15px;text-align:left}.next h2{font-size:59px;line-height:1;letter-spacing:-1.8px;margin-top:24px}.next h2:after{content:'';display:block;width:210px;height:10px;border-top:4px solid #cba459;border-radius:50%;margin-top:20px;transform:rotate(-4deg)}.next .pill{font-size:23px;transform:rotate(-3deg);display:inline-block}.next .button{font-size:13px;margin-top:15px}.final{position:relative;padding:43px 30px 25px;background:linear-gradient(110deg,#e9cbea,#f3e3f0,#e4c5e6);border-top:5px solid #fff2eb;z-index:4}.final:before{height:150px;bottom:0;left:-10px;width:160px;transform:rotate(25deg)}.final:after{content:'';position:absolute;right:-10px;bottom:0;width:150px;height:170px;background:url('assets/botanical.svg') center/contain no-repeat;transform:scaleX(-1)}.final h2{font-size:40px;font-style:italic;position:relative;z-index:1}.final .heart{font-size:38px;line-height:1.1}.final .text-button{margin:8px auto 0;font-size:12px}footer{padding:12px 35px;font-family:'DM Sans',sans-serif;font-size:11px}footer img{width:30px}.paper-grain{opacity:.07}.album-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.album-grid img,.album-grid video{height:150px;width:100%;object-fit:cover}.album-grid .handwritten{font-size:20px}dialog h2{font-size:32px}dialog{font-family:'DM Sans',sans-serif}.art-modal{background-size:200% 300%}
+@media(min-width:1400px){.hero{min-height:650px}}@media(max-width:1000px) and (min-width:651px){header{padding:10px 25px}header nav{gap:15px}header .brand span:after{font-size:10px}h1{font-size:75px}.hero{padding:50px 32px 0;min-height:565px}.hero-sub{font-size:27px}.button{font-size:13px;padding:10px 15px}.collage{height:450px}.card-work .art{height:175px}.card-coast .art{height:145px}.card-team,.card-future{top:235px}.card-team .art,.card-future .art{height:165px}.journey{padding:10px 35px 35px}.journey h2{font-size:30px}.section-sub{font-size:21px}.date-sticker{font-size:16px;padding:5px 13px}.gallery .handwritten{font-size:20px}.letter-section{padding:30px 28px 50px}.letter-section h2{font-size:39px}.letters-grid{gap:25px;padding:0 10px}.envelope{height:165px}.envelope .seal{top:50px}.next h2{font-size:50px}.farewell-art{height:390px}.final h2{font-size:35px}}
+@media(max-width:650px){body{padding:0}header{height:auto;min-height:62px;padding:10px 17px;gap:8px}header .brand span{display:none}header .brand img{width:30px;height:34px}header nav{font-size:12px;gap:12px}header .text-button{font-size:10px}.hero{padding:40px 27px 15px;display:block;min-height:0}.hero h1{font-size:70px;letter-spacing:-3px}.hero-sub{font-size:26px;margin:16px 0}.hero .pill{font-size:14px}.hero .actions{margin-top:25px;gap:10px}.hero .button{font-size:12px;padding:11px 15px}.hero-copy>.city-art{height:95px;margin-top:12px}.collage{height:430px;margin-top:15px}.card-work{width:56%;left:2%;top:0}.card-work .art{height:157px}.card-coast{width:37%;right:0;top:10px}.card-coast .art{height:137px}.card-team{width:51%;top:225px;left:-2%}.card-team .art{height:150px}.card-future{width:47%;right:0;top:225px}.card-future .art{height:155px}.polaroid .handwritten{font-size:20px}.hero:after{height:180px;width:90px;left:-30px;bottom:10px}.journey{padding:25px 25px 30px}.journey .section-top{display:block;margin-bottom:25px;padding-left:12px}.date-sticker{font-size:15px;display:inline-block;margin:0 0 18px;padding:5px 20px}.date-sticker:before{left:-21px;width:13px;height:13px}.journey h2{font-size:31px;letter-spacing:-1px}.journey .section-sub{font-size:20px}.journey:after{left:28px;height:330px;top:20px}.gallery{grid-template-columns:1fr 1fr;padding:0;gap:22px 12px}.gallery .art{aspect-ratio:1.1}.gallery .handwritten{font-size:20px}.gallery .polaroid:nth-child(3){margin-top:0}.journey:before{width:65px;height:190px;left:-22px}.letter-section{padding:35px 25px 40px}.letter-section h2{font-size:34px}.letter-section h2:before,.letter-section h2:after{display:none}.letter-section .section-sub{font-size:19px}.letters-grid{display:flex;gap:25px;flex-wrap:wrap;padding:0;margin:30px 0 0}.envelope{width:260px;height:180px}.envelope .seal{top:60px}.envelope .name{font-size:16px}.letter-section:before{width:80px;left:0;height:220px}.next{display:block;min-height:0;padding:0}.farewell-art{height:340px;width:100%;mask-image:linear-gradient(black 85%,transparent)}.next-copy{padding:0 25px 35px;text-align:center}.next>div:last-child{text-align:center}.next h2{font-size:46px;line-height:1.04}.next h2 br{display:none}.next h2:after{margin:18px auto 0}.next .pill{font-size:20px}.final{padding:35px 35px 20px}.final h2{font-size:32px;line-height:1.15}.final:before,.final:after{width:80px;height:130px}.final .heart{font-size:35px}footer{padding:15px 25px}.album-grid{grid-template-columns:1fr}.art-modal{aspect-ratio:1}.real-memories{font-size:12px}}
+
+/* Real photographs in the existing scrapbook frames. */
+.collage .photo-slot,.gallery .photo-slot,.album-grid .photo-slot{display:block;width:100%;overflow:hidden;background:#eee6dc;position:relative}
+.collage .photo-slot img,.collage .photo-slot video,.gallery .photo-slot img,.gallery .photo-slot video,.album-grid .photo-slot img,.album-grid .photo-slot video{display:block;width:100%;height:100%;object-fit:cover}
+.collage .show-whole .photo-slot img,.gallery .show-whole .photo-slot img,.album-grid .show-whole .photo-slot img{object-fit:contain}
+.card-work .photo-slot{height:215px}.card-coast .photo-slot{height:175px}.card-team .photo-slot{height:195px}.card-future .photo-slot{height:205px}
+.collage .polaroid .handwritten{white-space:normal}
+.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;padding:8px 14px 5px}
+.gallery .memory-card{min-width:0;align-self:start}
+.gallery .memory-card:nth-child(1),.gallery .memory-card:nth-child(6){grid-column:span 2}
+.gallery .memory-card:nth-child(1) .photo-slot,.gallery .memory-card:nth-child(6) .photo-slot{height:245px}
+.gallery .memory-card .photo-slot{height:210px}
+.gallery .memory-card.portrait-frame .photo-slot{height:245px}
+.gallery .memory-card:nth-child(1){transform:rotate(-3deg)}
+.gallery .memory-card:nth-child(2){transform:rotate(3deg)}
+.gallery .memory-card:nth-child(3){transform:rotate(-2deg);margin-top:0}
+.gallery .memory-card:nth-child(4){transform:rotate(3deg)}
+.gallery .memory-card:nth-child(5){transform:rotate(-3deg)}
+.gallery .memory-card:nth-child(6){transform:rotate(2deg)}
+.gallery .memory-card:nth-child(n+7){transform:rotate(-2deg)}
+.gallery .memory-card:hover{transform:rotate(0) translateY(-7px)}
+.gallery .handwritten{white-space:normal;line-height:1.1}
+.gallery .real-memories{grid-column:1/-1;margin-top:8px}
+.gallery .real-memories + .real-memories{margin-top:0}
+.media-shell{display:block;width:100%;height:100%;position:relative}
+.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;width:58px;height:58px;background:#522549dc;color:#fff;font:25px Arial,sans-serif;padding-left:4px;box-shadow:0 3px 15px #0005}
+.farewell-photo-wrap{position:relative;background:#fffaf0;box-shadow:3px 10px 18px #77524035;border:10px solid #fffbf0;border-bottom-width:24px;margin:30px 25px 35px 40px;transform:rotate(-3deg);cursor:pointer;min-width:0}
+.farewell-photo-wrap img{display:block;width:100%;height:350px;object-fit:contain;background:#eee6dc}
+.farewell-photo-wrap .tape{left:42%;top:-20px}
+.farewell-photo-wrap:focus-visible{outline:3px solid #a75891;outline-offset:6px}
+.viewer{text-align:center}
+.viewer-media{display:grid;place-items:center;min-height:200px}
+.viewer-media img,.viewer-media video{max-height:59vh;max-width:100%;width:auto;height:auto;object-fit:contain}
+.viewer-media .media-shell{height:auto}
+.viewer .handwritten{font-size:27px;margin:12px 0 0}
+.viewer .modal-actions{align-items:center;justify-content:space-between;gap:12px}
+.album-grid .memory-card{text-align:left}
+.album-grid .photo-slot{height:155px}
+.album-grid .handwritten{white-space:normal;line-height:1.1}
+.story-photo{display:grid;place-items:center;background:#eee6dc;max-height:35vh;overflow:hidden}
+.story-photo img,.story-photo video{max-height:35vh;width:100%;height:auto;object-fit:contain}
+@media(max-width:1000px) and (min-width:651px){
+  .card-work .photo-slot{height:175px}.card-coast .photo-slot{height:145px}.card-team .photo-slot,.card-future .photo-slot{height:165px}
+  .gallery .memory-card .photo-slot{height:180px}.gallery .memory-card:nth-child(1) .photo-slot,.gallery .memory-card:nth-child(6) .photo-slot{height:205px}
+  .farewell-photo-wrap img{height:310px}
+}
+@media(max-width:650px){
+  .card-work .photo-slot{height:157px}.card-coast .photo-slot{height:137px}.card-team .photo-slot{height:150px}.card-future .photo-slot{height:155px}
+  .collage .polaroid .handwritten{font-size:18px;line-height:1.05}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:8px 0}
+  .gallery .memory-card:nth-child(1),.gallery .memory-card:nth-child(6){grid-column:span 2}
+  .gallery .memory-card .photo-slot,.gallery .memory-card.portrait-frame .photo-slot{height:155px}
+  .gallery .memory-card:nth-child(1) .photo-slot,.gallery .memory-card:nth-child(6) .photo-slot{height:210px}
+  .gallery .handwritten{font-size:19px}
+  .farewell-photo-wrap{margin:25px 28px 40px}
+  .farewell-photo-wrap img{height:auto;max-height:280px}
+  .viewer .modal-actions .button{font-size:12px;padding:10px 12px}
+  .hero h1{font-size:clamp(47px,13vw,70px)}
+  .hero .actions{flex-wrap:wrap}
+  .card-work .handwritten{font-size:17px}
+}
+
+/* Full-bleed paper layout and composed scrapbook motion. */
+html,body{width:100%;margin:0}
+body{padding:0;background:var(--paper)}
+header,main,footer{width:100%;max-width:none;margin:0}
+header{height:auto;min-height:74px;padding:10px clamp(18px,4vw,76px)}
+main{overflow:visible;box-shadow:none}
+footer{padding-inline:clamp(18px,4vw,76px)}
+.wrap{width:100%;max-width:none;margin:0}
+.hero{padding:clamp(30px,5vh,56px) clamp(20px,5vw,96px) 30px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,80px);min-height:min(680px,calc(100svh - 74px));align-items:center}
+.hero-copy{max-width:720px;min-width:0}
+.hero h1{font-size:clamp(58px,6.3vw,110px)}
+.hero .actions{flex-wrap:wrap}
+.collage{width:100%;max-width:760px;justify-self:end;transform:translate3d(var(--pointer-x,0px),var(--pointer-y,0px),0);transition:transform .4s ease}
+.card-work{left:2%;top:0;animation:none}.card-coast{right:2%}.card-team{left:2%;animation:none}.card-future{right:2%;animation:none}
+.s1{right:0}.s2{right:0}
+.hero:after,.journey:before,.letter-section:before,.final:before{left:0}
+.journey{padding:clamp(45px,6vw,90px) clamp(24px,5vw,96px)}
+.journey .section-top,.journey .gallery{max-width:1560px;margin-left:auto;margin-right:auto}
+.journey:after{left:clamp(18px,5vw,90px);transform-origin:top;transform:scaleY(0);transition:transform 1.2s ease}
+.journey.visible:after{transform:scaleY(1)}
+.letter-section{padding:clamp(45px,5vw,85px) clamp(22px,5vw,96px)}
+.letter-section .wrap{max-width:1500px;margin:auto}
+.next{padding-inline:clamp(20px,5vw,96px);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.next-copy{min-width:0}
+.final{padding-inline:clamp(20px,5vw,96px)}
+main:before{transform-origin:top left}
+.spark{font-size:0;width:32px;height:32px;display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23c28e36' d='M24 1c2.2 14.4 8.6 20.8 23 23-14.4 2.2-20.8 8.6-23 23C21.8 32.6 15.4 26.2 1 24 15.4 21.8 21.8 15.4 24 1Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.collage .polaroid{--card-angle:0deg;transform:rotate(var(--card-angle));will-change:transform}
+.collage .card-work{--card-angle:-8deg}.collage .card-coast{--card-angle:8deg}.collage .card-team{--card-angle:5deg}.collage .card-future{--card-angle:7deg}
+.collage .polaroid:hover{box-shadow:0 20px 32px #51382b45}
+.collage .polaroid:hover .photo-slot{transform:translateY(-5px);transition:transform .25s ease}
+body.motion{animation:paperEnter .6s ease both}
+body.motion main:before{animation:tornEnter .9s .2s both}
+body.motion header{animation:softEnter .7s .3s both}
+body.motion .hero h1{animation:softEnter .65s .55s both}
+body.motion .hero-sub{animation:softEnter .6s .95s both}
+body.motion .hero .pill,body.motion .hero .actions{animation:softEnter .6s 1.2s both}
+body.motion .hero-copy>.city-art,body.motion .hero:after{animation:softEnter .8s 1.6s both}
+body.motion .collage .polaroid{animation:cardEnter .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay)}
+body.motion .card-work{--delay:.75s;--enter-x:-30px;--enter-y:-28px}
+body.motion .card-coast{--delay:1s;--enter-x:28px;--enter-y:-25px}
+body.motion .card-team{--delay:1.25s;--enter-x:-25px;--enter-y:30px}
+body.motion .card-future{--delay:1.5s;--enter-x:28px;--enter-y:30px}
+body.motion .spark{animation:softEnter .6s 2.2s both}
+body.motion.settled .collage .polaroid{animation:gentleFloat 8s ease-in-out infinite;animation-delay:var(--float-delay,0s)}
+body.motion.settled .card-coast{--float-delay:-2s}
+body.motion.settled .card-team{--float-delay:-4s}
+body.motion.settled .card-future{--float-delay:-6s}
+body.tab-hidden .collage .polaroid,body.hero-offscreen .collage .polaroid{animation-play-state:paused}
+.gallery .memory-card.scroll-card{transition:opacity .65s ease,transform .65s ease,box-shadow .3s ease;transition-delay:var(--stagger,0ms)}
+.js .gallery .memory-card.scroll-card:not(.in-view){opacity:0;transform:translateY(24px) rotate(0)}
+.envelope.opening:before{transform:rotateX(150deg);transform-origin:top;transition:transform .32s ease;z-index:5}
+.envelope.opening{transform:translateY(-7px)}
+@keyframes paperEnter{from{opacity:.55}to{opacity:1}}
+@keyframes tornEnter{from{opacity:0;transform:scaleX(.15)}to{opacity:.7;transform:scaleX(1)}}
+@keyframes softEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translate(var(--enter-x),var(--enter-y)) rotate(calc(var(--card-angle) * 1.5)) scale(.94)}to{opacity:1;transform:translate(0,0) rotate(var(--card-angle)) scale(1)}}
+@keyframes gentleFloat{0%,100%{transform:translateY(0) rotate(var(--card-angle))}50%{transform:translateY(-6px) rotate(var(--card-angle))}}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-inline:clamp(24px,4vw,48px)}
+  .hero h1{font-size:clamp(52px,7vw,76px)}
+  .collage{height:460px}
+}
+@media(max-width:650px){
+  header{padding-inline:clamp(16px,5vw,28px)}
+  .hero{display:block;padding:32px clamp(20px,6vw,34px) 30px;min-height:0}
+  .hero h1{font-size:clamp(47px,13vw,70px)}
+  .collage{height:440px;margin:22px auto 0;max-width:420px}
+  .journey{padding:42px clamp(20px,6vw,34px)}
+  .journey:after{left:25px}
+  .letter-section{padding-inline:clamp(20px,6vw,34px)}
+  .next{display:block;padding:0}
+  .final{padding-inline:clamp(20px,6vw,34px)}
+  footer{padding-inline:clamp(16px,5vw,28px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.motion,body.motion *,body.motion *:before,body.motion *:after{animation:none!important;transition:none!important}
+  .js .gallery .memory-card.scroll-card:not(.in-view){opacity:1;transform:none}
+  .journey:after{transform:scaleY(1)}
+}
+.title-line{display:block}
+body.motion .hero h1{animation:none}
+body.motion .title-line{animation:softEnter .65s ease both}
+body.motion .title-line:first-child{animation-delay:.55s}
+body.motion .title-line:last-child{animation-delay:.75s}
+.collage .polaroid{transition:translate .25s ease,box-shadow .25s ease}
+.collage .polaroid:hover{translate:0 -5px}
+.s1,.s2{right:14px}
+
+/* Poppins typography and image-proportioned scrapbook cards. */
+body,button,input,textarea,select,header,nav,footer,dialog{font-family:'Poppins',Arial,sans-serif}
+body{font-weight:400;line-height:1.6}
+h1,h2,h3,.hero-sub,.section-sub,.pill,.brand,.button,.text-button,.date-sticker,.envelope .name,.envelope small,.ticket-route strong,.surprise .handwritten{font-family:'Poppins',Arial,sans-serif}
+h1,.hero h1{font-size:clamp(48px,5.5vw,86px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+h2,.journey h2,.letter-section h2,.final h2{font-size:clamp(30px,3vw,46px);font-weight:700;letter-spacing:-.018em;line-height:1.18}
+.next h2{font-size:clamp(36px,4vw,58px)}
+h3{font-weight:600;letter-spacing:-.01em}
+.hero-sub{font-size:clamp(19px,2vw,28px);font-weight:400;line-height:1.45;font-style:normal}
+.section-sub{font-size:clamp(17px,1.45vw,21px);font-weight:400;line-height:1.55;font-style:normal}
+nav,.button,.text-button{font-weight:600}
+header .brand{font-weight:600}
+.pill,.next .pill{font-weight:500}
+.date-sticker{font-weight:600}
+.envelope .name{font-weight:600}
+.envelope small{font-weight:500}
+.final h2{font-style:normal}
+.handwritten,dialog .signature{font-family:'Caveat',cursive}
+.gallery{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;gap:28px 20px;max-width:1320px}
+.gallery .memory-card{grid-column:span 4;max-width:none;width:100%;min-width:0}
+.gallery .memory-card.portrait-frame{grid-column:span 3}
+.gallery .memory-card.landscape-frame{grid-column:span 5}
+.gallery .memory-card:nth-child(1),.gallery .memory-card:nth-child(6){grid-column:span 4}
+.gallery .memory-card.landscape-frame:nth-child(6){grid-column:span 5}
+.gallery .memory-card .photo-slot,.gallery .memory-card.portrait-frame .photo-slot,.gallery .memory-card:nth-child(1) .photo-slot,.gallery .memory-card:nth-child(6) .photo-slot{height:auto;aspect-ratio:auto}
+.gallery .photo-slot img,.gallery .photo-slot video,.gallery .show-whole .photo-slot img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+.gallery .memory-card .handwritten{font-size:clamp(18px,1.55vw,23px)}
+.gallery .real-memories{grid-column:1/-1}
+.album-grid .photo-slot{height:auto}
+.album-grid .photo-slot img,.album-grid .photo-slot video{width:100%;height:auto;object-fit:contain}
+@media(max-width:900px){
+  .hero h1{font-size:clamp(46px,6vw,66px)}
+  .gallery{gap:24px 14px}
+  .gallery .memory-card,.gallery .memory-card:nth-child(1),.gallery .memory-card:nth-child(6){grid-column:span 6}
+  .gallery .memory-card.portrait-frame{grid-column:span 4}
+  .gallery .memory-card.landscape-frame,.gallery .memory-card.landscape-frame:nth-child(6){grid-column:span 8}
+}
+@media(max-width:650px){
+  .hero h1{font-size:clamp(42px,11vw,60px)}
+  .hero-sub{font-size:clamp(18px,5vw,23px)}
+  .journey h2,.letter-section h2,.final h2{font-size:clamp(28px,8vw,38px)}
+  .next h2{font-size:clamp(34px,9vw,46px)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  .gallery .memory-card,.gallery .memory-card:nth-child(1),.gallery .memory-card:nth-child(6),.gallery .memory-card.portrait-frame,.gallery .memory-card.landscape-frame,.gallery .memory-card.landscape-frame:nth-child(6){grid-column:span 1}
+  .gallery .real-memories{grid-column:1/-1}
+  .gallery .memory-card .handwritten{font-size:18px}
+}
+/* Match hero frame shape to the real four-by-three photographs. */
+.collage{max-width:600px;height:620px}
+.collage .card-work .photo-slot,.collage .card-coast .photo-slot,.collage .card-team .photo-slot{height:auto;aspect-ratio:4/3}
+.collage .card-future .photo-slot{height:auto;aspect-ratio:1.55}
+.collage .card-team,.collage .card-future{top:335px}
+@media(max-width:900px){
+  .collage{height:460px}
+  .collage .card-team,.collage .card-future{top:235px}
+}
+@media(max-width:650px){
+  .collage{height:440px}
+  .collage .card-team,.collage .card-future{top:225px}
+}
+
+/* Next-chapter photo slideshow inside the existing taped Polaroid. */
+.farewell-photo-wrap{cursor:default}
+.slideshow-photo{display:block;width:100%;padding:0;border:0;background:#eee6dc;text-align:left}
+.slideshow-photo:focus-visible,.slideshow-controls button:focus-visible{outline:3px solid #a75891;outline-offset:3px}
+.slideshow-slides{display:block;position:relative;width:100%;height:clamp(230px,26vw,350px);background:#eee6dc;overflow:hidden}
+.farewell-photo-wrap .slideshow-slide{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:contain;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.farewell-photo-wrap .slideshow-slide.active{opacity:1;z-index:1}
+.slideshow-controls{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,14px);padding:10px 6px 0;position:relative;z-index:2}
+.slideshow-controls>button{width:31px;height:31px;border-radius:50%;background:#ead9eb;color:var(--ink);font:600 20px/1 'Poppins',Arial,sans-serif;display:grid;place-items:center}
+.slideshow-controls>button:hover{background:#d6b6da}
+.slideshow-controls #slideshow-toggle{font-size:12px;width:34px;height:34px;margin-left:4px}
+.slideshow-controls #slideshow-toggle:disabled{opacity:.5;cursor:not-allowed}
+.slideshow-dots{display:flex;align-items:center;gap:7px}
+.slideshow-dots button{width:8px;height:8px;padding:0;border-radius:50%;background:#bfa7c1;transition:background .2s,transform .2s}
+.slideshow-dots button[aria-current="true"]{background:#6d2a64;transform:scale(1.25)}
+@media(max-width:650px){
+  .slideshow-slides{height:clamp(210px,65vw,300px)}
+  .slideshow-controls{gap:8px;padding-top:9px}
+  .slideshow-controls>button{width:29px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  .farewell-photo-wrap .slideshow-slide,.slideshow-dots button{transition:none}
+}
+
+/* Shared note sign-in and editing retain the scrapbook paper and buttons. */
+.note-form{max-width:620px;margin:auto}
+.note-form h2{margin-bottom:12px}
+.note-form .note-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.note-form #note-status{min-height:1.5em;font-size:13px;color:#5b2751}
+.note-form #note-status.error{color:#9a2d4c}
+.note-form button:disabled{opacity:.6;cursor:wait}
+.note-edit{margin-top:14px}
+.note-signout{margin-top:22px}
+@media(max-width:650px){.note-form .note-actions .button{flex:1 1 auto}}
+
+/* Restore the closed envelope after its letter dialog closes. */
+.envelope.opening:before{transform:rotateX(0);}
+
+/* Letter envelope choreography: each animation uses its own child layer. */
+.envelope{isolation:isolate;perspective:700px}
+.envelope:before,.envelope:after{pointer-events:none}
+.envelope .seal,.envelope .name{pointer-events:none}
+.envelope-flap{position:absolute;inset:0 0 auto;height:58%;z-index:4;pointer-events:none;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#efddf1,#c9a5d2);transform-origin:top;transform:rotateX(0);transition:transform .72s cubic-bezier(.22,1,.36,1);backface-visibility:hidden}
+.envelope:nth-child(even) .envelope-flap{background:linear-gradient(145deg,#ffe4c4,#edbd8d)}
+.letter-card{position:absolute;left:12%;right:12%;top:18%;height:58%;z-index:2;pointer-events:none;background:linear-gradient(155deg,#fffdf4,#f2e5cf);border:1px solid #dac8ae;box-shadow:0 3px 8px #47234020;opacity:0;transform:translateY(46%);transition:transform .72s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+.envelope.opening,.envelope.is-open,.envelope.is-closing{z-index:15;box-shadow:0 18px 34px #47234040;transform:translateY(-7px) rotate(0deg)}
+.envelope.opening .envelope-flap,.envelope.is-open .envelope-flap{transform:rotateX(165deg)}
+.envelope.opening .letter-card,.envelope.is-open .letter-card{opacity:1;transform:translateY(-28%)}
+.envelope.is-closing .envelope-flap{transform:rotateX(0)}
+.envelope.is-closing .letter-card{opacity:0;transform:translateY(46%)}
+.envelope.opening .seal,.envelope.is-open .seal,.envelope.is-closing .seal{opacity:0;transition:opacity .2s ease}
+dialog.letter-entering #modal-body{animation:letterViewIn .42s .06s both}
+dialog.letter-closing #modal-body{animation:letterViewOut .28s ease both}
+@keyframes letterViewIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes letterViewOut{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){
+ .envelope-flap,.letter-card,.envelope,.envelope .seal{transition:none!important}
+ dialog.letter-entering #modal-body,dialog.letter-closing #modal-body{animation:none!important}
+}
